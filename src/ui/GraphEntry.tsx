@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { OFF_KEYS, PAIRS, offsetResult, toFracStr, wfTotal, wfTyped, type WF, type WallKey } from '../core/leveling';
+import { OFF_KEYS, offsetResult, toFracStr, wfTotal, wfTyped, type WF, type WallKey } from '../core/leveling';
 import type { GraphData } from './Graph';
 
 /* Graph with the inputs ON it. One SVG, one coordinate system: every chip is placed against the
@@ -36,8 +36,8 @@ export const GraphEntry = forwardRef<SVGSVGElement, P>(({ g, base, rd, baseOk, w
   };
   const text = (k: ChipKey): [string, string, string] => {
     if (k === 'W' || k === 'H') { const ok = baseOk || !wfErr(base[k]); return [labels[k], ok && wfTyped(base[k]) ? toFracStr(wfTotal(base[k])) : '?', '']; }
-    const [pa, pb] = PAIRS[k]; const r = wallOk(k) ? offsetResult(k, { a: wfTotal(rd[k].a), b: wfTotal(rd[k].b) }) : null;
-    return [`${pa} + ${pb}`, `${wfTyped(rd[k].a) ? toFracStr(wfTotal(rd[k].a)) : '?'} → ${wfTyped(rd[k].b) ? toFracStr(wfTotal(rd[k].b)) : '?'}`, r ? r.slabel : ''];
+    const r = wallOk(k) ? offsetResult(k, { a: wfTotal(rd[k].a), b: wfTotal(rd[k].b) }) : null;
+    return ['', `${wfTyped(rd[k].a) ? toFracStr(wfTotal(rd[k].a)) : '?'} → ${wfTyped(rd[k].b) ? toFracStr(wfTotal(rd[k].b)) : '?'}`, r ? r.slabel : ''];
   };
   const wfErr = (v: WF) => !(wfTyped(v) && wfTotal(v) > 0);
   const done = (k: ChipKey) => (k === 'W' || k === 'H' ? !wfErr(base[k]) : wallOk(k));
@@ -58,9 +58,9 @@ export const GraphEntry = forwardRef<SVGSVGElement, P>(({ g, base, rd, baseOk, w
         return (
           <g key={k} data-chip={k} role="button" tabIndex={0} aria-label={l1} style={{ cursor: 'pointer' }} onClick={() => onPick(k)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onPick(k))}>
             <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="0" fill="#141417" stroke={on ? '#fafafa' : ok ? 'rgba(63,185,80,.75)' : 'rgba(250,250,250,.28)'} strokeWidth={on ? 2 : 1.2} strokeDasharray={ok || on ? undefined : '4 3'} />
-            <text x={p.x + p.w / 2} y={p.y + 16} textAnchor="middle" fontSize="11" fill="#6f6f77" fontFamily="Inter, sans-serif">{l1}</text>
-            <text x={p.x + p.w / 2} y={p.y + 34} textAnchor="middle" fontSize="14" fontWeight="600" fill="#fafafa" fontFamily="'JetBrains Mono', monospace" {...(l2.length * 8.6 > p.w - 10 ? { textLength: p.w - 10, lengthAdjust: 'spacingAndGlyphs' } : {})}>{l2}</text>
-            {l3 && <text x={p.x + p.w / 2} y={p.y + 50} textAnchor="middle" fontSize="12" fill="#6e8bff" fontFamily="'JetBrains Mono', monospace">{l3}</text>}
+            {l1 && <text x={p.x + p.w / 2} y={p.y + 16} textAnchor="middle" fontSize="11" fill="#6f6f77" fontFamily="Inter, sans-serif">{l1}</text>}
+            <text x={p.x + p.w / 2} y={p.y + (l1 ? 34 : 26)} textAnchor="middle" fontSize="14" fontWeight="600" fill="#fafafa" fontFamily="'JetBrains Mono', monospace" {...(l2.length * 8.6 > p.w - 10 ? { textLength: p.w - 10, lengthAdjust: 'spacingAndGlyphs' } : {})}>{l2}</text>
+            {l3 && <text x={p.x + p.w / 2} y={p.y + (l1 ? 50 : 46)} textAnchor="middle" fontSize="12" fill="#6e8bff" fontFamily="'JetBrains Mono', monospace">{l3}</text>}
           </g>);
       })}
     </svg>
