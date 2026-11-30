@@ -40,7 +40,7 @@ export async function liveRepo(user: User): Promise<Repo> {
     saveQuote: async () => { throw new Error(RO); }, setQuoteState: async () => { throw new Error(RO); },
     notifications: async () => { const r: any = await httpsCallable(getFunctions(app!, 'us-central1'), 'listNotifications')({}); return ((r.data?.items) || []).map((n: any) => ({ ...n, createdAt: ts(n.createdAt) })); },
     markRead: async () => { throw new Error(RO); }, deleteNotif: async () => { throw new Error(RO); },
-    members: async () => (await getDocs(collection(db, 'users'))).docs.map((d) => ({ uid: d.id, ...d.data() }) as Member).filter((m: any) => (m as any).orgId === orgId),
+    members: async () => (await getDocs(query(collection(db, 'users'), where('orgId', '==', orgId)))).docs.map((d) => ({ uid: d.id, ...d.data() }) as Member).filter((m: any) => (m as any).disabled !== true),
     priceList: async () => (await getDocs(collection(db, 'companies', orgId, 'priceList'))).docs.map((d) => ({ id: d.id, ...d.data() }) as any),
     savePrice: async () => { throw new Error(RO); }, deletePrice: async () => { throw new Error(RO); },
     company: async () => { const d: any = (await getDoc(doc(db, 'companies', orgId))).data() || {}; const aj = d.ajustes || {}; return { empresa: { nombre: d.nombre || '', direccion: d.direccion || '', telefono: d.telefono || '', email: d.email || '', logoUrl: d.logoUrl || '' }, tasaIVU: aj.tasaIVU != null ? Number(aj.tasaIVU) : 0.115, validezDias: aj.validezDias != null ? Number(aj.validezDias) : 30, prefijo: aj.prefijoFolio }; },
