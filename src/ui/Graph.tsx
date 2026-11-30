@@ -20,19 +20,19 @@ export function Graph({ g, active, labels = true }: { g: GraphData; active?: Wal
     const r = g.off[k] ? offsetResult(k, g.off[k]!) : null; if (!r) return null;
     const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
     const dx = k === 'L' ? -12 : k === 'R' ? 12 : 0, dy = k === 'T' ? -16 : k === 'B' ? 24 : -4;
-    return <text key={k} x={mx + dx} y={my + dy} textAnchor={k === 'L' ? 'end' : k === 'R' ? 'start' : 'middle'} fill={r.val ? '#5b9dff' : '#22c55e'} fontFamily="JetBrains Mono" fontSize="14">{r.val ? r.dir + ' ' + toFracStr(r.val) : 'Nivel'}</text>;
+    return <text key={k} x={mx + dx} y={my + dy} textAnchor={k === 'L' ? 'end' : k === 'R' ? 'start' : 'middle'} fill={r.val ? '#2418FF' : '#1a7f37'} fontFamily="Courier New" fontSize="14">{r.val ? r.dir + ' ' + toFracStr(r.val) : 'Nivel'}</text>;
   };
   return (
     <svg className="graph" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Graph">
-      <polygon points={ref.map((p) => p.join(',')).join(' ')} fill="none" stroke="rgba(255,255,255,.3)" strokeDasharray="6 6" />
-      <polygon points={[BL, BR, TR, TL].map((p) => p.join(',')).join(' ')} fill="rgba(91,157,255,.08)" />
-      {edges.map(([k, p, q]) => <line key={k} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke="#5b9dff" strokeWidth={active === k ? 4 : 2.5} strokeLinecap="round" />)}
+      <polygon points={ref.map((p) => p.join(',')).join(' ')} fill="none" stroke="rgba(20,19,18,.4)" strokeDasharray="6 6" />
+      <polygon points={[BL, BR, TR, TL].map((p) => p.join(',')).join(' ')} fill="rgba(36,24,255,.07)" />
+      {edges.map(([k, p, q]) => <line key={k} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke="#2418FF" strokeWidth={active === k ? 4 : 2.5} strokeLinecap="round" />)}
       {labels && edges.map(([k, p, q]) => lab(k, p, q))}
       {labels && <>
-        <text x={(BL[0] + BR[0]) / 2} y={H - 22} textAnchor="middle" fill="#fafafa" fontFamily="JetBrains Mono" fontSize="15">{toFracStr(g.w)}</text>
-        <text x={(TL[0] + TR[0]) / 2} y={Math.min(TL[1], TR[1]) - 34} textAnchor="middle" fill="#a8a8b0" fontFamily="JetBrains Mono" fontSize="15">{toFracStr(g.anchoTop)}</text>
-        <text x={(BL[0] + TL[0]) / 2 - 12} y={(BL[1] + TL[1]) / 2 + 16} textAnchor="end" fill="#fafafa" fontFamily="JetBrains Mono" fontSize="15">{toFracStr(g.h)}</text>
-        <text x={(BR[0] + TR[0]) / 2 + 12} y={(BR[1] + TR[1]) / 2 + 16} textAnchor="start" fill="#a8a8b0" fontFamily="JetBrains Mono" fontSize="15">{toFracStr(g.altoDer)}</text></>}
+        <text x={(BL[0] + BR[0]) / 2} y={H - 22} textAnchor="middle" fill="#141312" fontFamily="Courier New" fontSize="15">{toFracStr(g.w)}</text>
+        <text x={(TL[0] + TR[0]) / 2} y={Math.min(TL[1], TR[1]) - 34} textAnchor="middle" fill="#6f6a5c" fontFamily="Courier New" fontSize="15">{toFracStr(g.anchoTop)}</text>
+        <text x={(BL[0] + TL[0]) / 2 - 12} y={(BL[1] + TL[1]) / 2 + 16} textAnchor="end" fill="#141312" fontFamily="Courier New" fontSize="15">{toFracStr(g.h)}</text>
+        <text x={(BR[0] + TR[0]) / 2 + 12} y={(BR[1] + TR[1]) / 2 + 16} textAnchor="start" fill="#6f6a5c" fontFamily="Courier New" fontSize="15">{toFracStr(g.altoDer)}</text></>}
     </svg>
   );
 }

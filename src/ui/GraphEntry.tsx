@@ -36,21 +36,21 @@ export const GraphEntry = forwardRef<SVGSVGElement, P>(({ g, base, rd, baseOk, w
   const dir = (k: WallKey) => (wallOk(k) ? offsetResult(k, { a: wfTotal(rd[k].a), b: wfTotal(rd[k].b) })! : null);
   return (
     <svg ref={ref} className="gentry" viewBox={`0 0 ${VW} ${VH}`} role="group" aria-label="Graph">
-      <rect x={FX0 - 8} y={FY0 - 8} width={FX1 - FX0 + 16} height={FY1 - FY0 + 16} rx="10" fill="none" stroke="rgba(255,255,255,.08)" />
-      <polygon points={[[X(0), Y(0)], [X(g.w), Y(0)], [X(g.w), Y(g.h)], [X(0), Y(g.h)]].map((p) => p.join(',')).join(' ')} fill="none" stroke="rgba(255,255,255,.28)" strokeDasharray="5 5" />
-      <polygon points={[BL, BR, TR, TL].map((p) => p.join(',')).join(' ')} fill="rgba(91,157,255,.10)" />
-      {edges.map(([k, p, q]) => <line key={k} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={active === k ? '#fafafa' : '#5b9dff'} strokeWidth={active === k ? 4 : 2.5} strokeLinecap="round" />)}
+      <rect x={FX0 - 8} y={FY0 - 8} width={FX1 - FX0 + 16} height={FY1 - FY0 + 16} rx="0" fill="none" stroke="rgba(20,19,18,.15)" />
+      <polygon points={[[X(0), Y(0)], [X(g.w), Y(0)], [X(g.w), Y(g.h)], [X(0), Y(g.h)]].map((p) => p.join(',')).join(' ')} fill="none" stroke="rgba(20,19,18,.35)" strokeDasharray="5 5" />
+      <polygon points={[BL, BR, TR, TL].map((p) => p.join(',')).join(' ')} fill="rgba(36,24,255,.08)" />
+      {edges.map(([k, p, q]) => <line key={k} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={active === k ? '#141312' : '#2418FF'} strokeWidth={active === k ? 4 : 2.5} strokeLinecap="round" />)}
       {OFF_KEYS.map((k) => { const p = pos[k]; const e = edge[k]; const ax = k === 'T' ? p.ax : k === 'B' ? p.ax : p.ax; const ay = p.ay;
-        return <line key={'l' + k} x1={ax} y1={ay} x2={e[0]} y2={e[1]} stroke="rgba(255,255,255,.25)" strokeDasharray="2 3" />; })}
+        return <line key={'l' + k} x1={ax} y1={ay} x2={e[0]} y2={e[1]} stroke="rgba(20,19,18,.3)" strokeDasharray="2 3" />; })}
       {OFF_KEYS.map((k) => { const r = dir(k); if (!r || !r.val) return null; const e = edge[k]; const dx = k === 'L' ? 8 : k === 'R' ? -8 : 0, dy = k === 'T' ? 16 : k === 'B' ? -8 : 0;
-        return <text key={'d' + k} x={e[0] + dx} y={e[1] + dy} textAnchor={k === 'L' ? 'start' : k === 'R' ? 'end' : 'middle'} fontSize="13" fontFamily="JetBrains Mono" fill="#5b9dff">{r.dir}</text>; })}
+        return <text key={'d' + k} x={e[0] + dx} y={e[1] + dy} textAnchor={k === 'L' ? 'start' : k === 'R' ? 'end' : 'middle'} fontSize="13" fontFamily="Courier New" fill="#2418FF">{r.dir}</text>; })}
       {chipOrder.map((k) => { const p = pos[k]; const [l1, l2, l3] = text(k); const on = active === k, ok = done(k);
         return (
           <g key={k} data-chip={k} role="button" tabIndex={0} aria-label={l1} style={{ cursor: 'pointer' }} onClick={() => onPick(k)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onPick(k))}>
-            <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="12" fill="#16161a" stroke={on ? '#fafafa' : ok ? 'rgba(34,197,94,.6)' : 'rgba(255,255,255,.3)'} strokeWidth={on ? 2 : 1.2} strokeDasharray={ok || on ? undefined : '4 3'} />
-            <text x={p.x + p.w / 2} y={p.y + 16} textAnchor="middle" fontSize="11" fill="#a8a8b0" fontFamily="Inter">{l1}</text>
-            <text x={p.x + p.w / 2} y={p.y + 34} textAnchor="middle" fontSize="14" fontWeight="600" fill="#fafafa" fontFamily="JetBrains Mono" {...(l2.length * 8.6 > p.w - 10 ? { textLength: p.w - 10, lengthAdjust: 'spacingAndGlyphs' } : {})}>{l2}</text>
-            {l3 && <text x={p.x + p.w / 2} y={p.y + 50} textAnchor="middle" fontSize="12" fill="#5b9dff" fontFamily="JetBrains Mono">{l3}</text>}
+            <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="0" fill="#E0DDCF" stroke={on ? '#141312' : ok ? 'rgba(26,127,55,.7)' : 'rgba(20,19,18,.4)'} strokeWidth={on ? 2 : 1.2} strokeDasharray={ok || on ? undefined : '4 3'} />
+            <text x={p.x + p.w / 2} y={p.y + 16} textAnchor="middle" fontSize="11" fill="#6f6a5c" fontFamily="Arial">{l1}</text>
+            <text x={p.x + p.w / 2} y={p.y + 34} textAnchor="middle" fontSize="14" fontWeight="600" fill="#141312" fontFamily="Courier New" {...(l2.length * 8.6 > p.w - 10 ? { textLength: p.w - 10, lengthAdjust: 'spacingAndGlyphs' } : {})}>{l2}</text>
+            {l3 && <text x={p.x + p.w / 2} y={p.y + 50} textAnchor="middle" fontSize="12" fill="#2418FF" fontFamily="Courier New">{l3}</text>}
           </g>);
       })}
     </svg>
