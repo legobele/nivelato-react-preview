@@ -20,11 +20,11 @@ export function WorkshopQr() {
   return (<div className="card workshop-qr" style={{ marginBottom: 16 }}>
     <div className="tile" style={{ display: 'grid', gap: 10, justifyItems: 'center', textAlign: 'center' }}>
       {view === 'ours' && tok ? <>
-        {tok.qrSvg ? <div className="tile-qr" style={{ width: 200, background: '#fff', padding: 8, borderRadius: 0 }} role="img" aria-label="QR" dangerouslySetInnerHTML={{ __html: tok.qrSvg }} /> : <p className="mono" style={{ wordBreak: 'break-all' }}>{tok.url}</p>}
+        {tok.qrSvg ? <div className="tile-qr" style={{ width: 200, background: '#fff', padding: 8, borderRadius: 6 }} role="img" aria-label="QR" dangerouslySetInnerHTML={{ __html: tok.qrSvg }} /> : <p className="mono" style={{ wordBreak: 'break-all' }}>{tok.url}</p>}
         <b>{t('qrHead')}</b><span className="dim">{t('qrOnce')}</span><span className="dim">{t('qrNoEmail')}</span>{when && <span className="dim">{t('qrExpires')} {when}</span>}
         <div style={{ display: 'flex', gap: 8 }}><button className="btn sm" onClick={async () => { try { await navigator.clipboard.writeText(tok.url); setCopied(true); } catch { /* ignore */ } }}>{copied ? t('qrCopied') : t('qrCopy')}</button><button className="btn sm" disabled={ro} onClick={mint}>{t('qrAnother')}</button></div>
       </> : <>
-        <div aria-hidden style={{ width: 160, height: 160, border: '2px dashed #141312', borderRadius: 0 }} />
+        <div aria-hidden style={{ width: 160, height: 160, border: '1px dashed #26262b', borderRadius: 6 }} />
         <span className="dim">{note}</span>
         <button className="btn pri sm" disabled={ro} onClick={mint}>{view === 'none' ? t('qrGen') : t('qrAnother')}</button>
       </>}
