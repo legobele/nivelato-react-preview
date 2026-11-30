@@ -52,11 +52,11 @@ function Apply() {
   const set = (k: string, v: string) => { const n = { ...f, [k]: v }; setF(n); if (tried) setErr(validateApply(n)); };
   const Field = ({ k, label, req = true, type = 'text', ph, max }: any) => <div className="field"><label htmlFor={k}>{label}{req && ' *'}</label>
     <input id={k} type={type} maxLength={max} placeholder={ph} value={f[k] || ''} onChange={(e) => set(k, e.target.value)} aria-invalid={!!err[k]} />
-    {err[k] && <div role="alert" style={{ color: '#ff9a9e', fontSize: 13, marginTop: 4 }}>{err[k]}</div>}</div>;
+    {err[k] && <div role="alert" style={{ color: 'var(--bad)', fontSize: 13, marginTop: 4 }}>{err[k]}</div>}</div>;
   const Sel = ({ k, label }: any) => <div className="field"><label htmlFor={k}>{label} *</label><select id={k} value={f[k] || ''} onChange={(e) => set(k, e.target.value)}><option value="">Selecciona…</option>{SEL[k].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-    {err[k] && <div role="alert" style={{ color: '#ff9a9e', fontSize: 13, marginTop: 4 }}>{err[k]}</div>}</div>;
+    {err[k] && <div role="alert" style={{ color: 'var(--bad)', fontSize: 13, marginTop: 4 }}>{err[k]}</div>}</div>;
   const Radios = ({ k, label, opts }: any) => <div className="field"><label>{label} *</label>{opts.map(([v, l, d]: string[]) => <label key={v} className="card radio-card" style={{ textAlign: "left", display: 'flex', gap: 10, margin: '6px 0', cursor: 'pointer', borderColor: f[k] === v ? 'var(--tx)' : undefined }}><input type="radio" name={k} checked={f[k] === v} onChange={() => set(k, v)} /><span><b>{l}</b><br /><span className="dim">{d}</span></span></label>)}
-    {err[k] && <div role="alert" style={{ color: '#ff9a9e', fontSize: 13 }}>{err[k]}</div>}</div>;
+    {err[k] && <div role="alert" style={{ color: 'var(--bad)', fontSize: 13 }}>{err[k]}</div>}</div>;
   const submit = (e: any) => { e.preventDefault(); setTried(true); setErr(validateApply(f)); };
   const ok = tried && Object.keys(err).length === 0;
   return <div style={{ maxWidth: 640, margin: '0 auto', padding: '28px 18px 60px' }}>
@@ -77,7 +77,7 @@ function Apply() {
         <Field k="contactEmail" label="Correo electrónico" type="email" max={160} /></fieldset>
       <fieldset style={{ border: 0, padding: 0 }}><legend><h3>Operación</h3></legend>
         <div className="g2"><Field k="employees" label="Total de empleados" type="number" /><Field k="technicians" label="Técnicos de campo que usarían la app" type="number" /></div>
-        <div className="field"><label htmlFor="currentProcess">¿Cómo miden actualmente? *</label><textarea id="currentProcess" maxLength={2000} placeholder="Ej. Cinta métrica y papel, luego pasamos las medidas a Excel..." value={f.currentProcess || ''} onChange={(e) => set('currentProcess', e.target.value)} />{err.currentProcess && <div role="alert" style={{ color: '#ff9a9e', fontSize: 13 }}>{err.currentProcess}</div>}</div>
+        <div className="field"><label htmlFor="currentProcess">¿Cómo miden actualmente? *</label><textarea id="currentProcess" maxLength={2000} placeholder="Ej. Cinta métrica y papel, luego pasamos las medidas a Excel..." value={f.currentProcess || ''} onChange={(e) => set('currentProcess', e.target.value)} />{err.currentProcess && <div role="alert" style={{ color: 'var(--bad)', fontSize: 13 }}>{err.currentProcess}</div>}</div>
         <Sel k="volume" label="Volumen estimado de medidas" />
         <Radios k="tier" label="Plan de interés" opts={TIER} />
         <Sel k="timeline" label="¿Cuán pronto lo necesitan?" /><Sel k="hearAbout" label="¿Cómo se enteraron de Nivelato?" />

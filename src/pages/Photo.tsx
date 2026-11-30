@@ -47,5 +47,5 @@ export function Photo() {
     <div className="photo-float">
       {r.mode === 'demo' && <button className="header-btn" onClick={() => h.current?.loadDataUrl(sampleDataUrl())}>{t('sampleImage')}</button>}
       <button className="header-btn" onClick={() => nav(jid ? '/medidas/' + jid : -1 as any)}>{t('back')}</button></div>
-    {msg && <div role="status" style={{ position: 'fixed', bottom: 56, left: 0, right: 0, textAlign: 'center', zIndex: 60, color: '#fff' }}>{msg}</div>}</div>);
+    {msg && <div role="status" style={{ position: 'fixed', bottom: 56, left: 0, right: 0, textAlign: 'center', zIndex: 60 }}><span style={{ background: '#141312', color: '#EAE7DC', padding: '8px 16px' }}>{msg}</span></div>}</div>);
 }
