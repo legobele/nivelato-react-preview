@@ -1,4 +1,5 @@
 import { Photo } from './pages/Photo';
+import { Mark } from './ui/Mark';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { Navigate, NavLink, Route, Routes } from 'react-router-dom';
 import type { Repo } from './data/types';
@@ -47,7 +48,7 @@ function Inner() {
     <Ctx.Provider value={repo}>
       <div className="shell">
         <aside className="side">
-          <div className="brand">Nivelato<small>{repo.orgName}</small></div>
+          <div className="brand"><Mark /><span>Nivelato<small>{repo.orgName}</small></span></div>
           {items.map(({ to, k, I, ...r }) => <NavLink key={to} to={to} end={(r as any).end} className={({ isActive }) => 'nav' + (isActive ? ' on' : '')}><I />{t(k)}</NavLink>)}
           <div className="grow" />
           <button className="nav" style={{ background: 'none', border: 0, cursor: 'pointer' }} onClick={out}>{t('logout')}</button>
